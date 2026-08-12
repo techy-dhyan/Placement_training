@@ -1,12 +1,11 @@
 package Day3_12_8_26;
 
 public class exceptionhandle {
-    int a = 10;
-    int b = 0;
-    int c;
-    int[] arr = {1,2,3,4,5};
-
-    public void divide() {
+    public static void main(String[] args){
+        int a = 10;
+        int b = 5;
+        int c;
+        int[] arr = {1,2,3,4,5};
         try {
             c = a / b;
             System.out.println("Result: " + c);
