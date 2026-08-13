@@ -11,8 +11,8 @@ public class exception_practice {
         try{
             int c = a / b;
             System.out.println("Result: " + c);
-        } catch (ArithmeticException e){
-            System.out.println("Number cannot be divided by zero.");
+        } catch (Exception e){
+            System.out.println("Bruhhh check the error: " + e.getMessage());
         }
     }
 }
