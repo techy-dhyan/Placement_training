@@ -1,4 +1,4 @@
-package day_5;
+package Bank_tasks;
 
 class customer_8{  
     static String bank_name = "MARIAMMAN BANK";

@@ -1,4 +1,4 @@
-package day_5;
+package Bank_tasks;
 
 class customer_3{
     int acc_no;

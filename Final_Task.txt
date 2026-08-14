@@ -1,0 +1,228 @@
+MULTI-SPECIALITY HOSPITAL MANAGEMENT SYSTEM
+===============================================
+
+1. OVERVIEW DIAGRAM
+--------------------
+
+                    HOSPITAL
+               Management System
+                       |
+       +---------------+----------------+
+       |               |                |
+       v               v                v
+  +----------+    +----------+    +-------------+
+  | PATIENT  |    |  DOCTOR  |    | DEPARTMENT  |
+  +----------+    +----------+    +-------------+
+  | Patient  |    | Doctor   |    | Dept ID     |
+  | ID       |    | ID       |    | Dept Name   |
+  | Name     |    | Name     |    +-------------+
+  | Age      |    | Speciality|
+  | Disease  |    | Experience|
+  | Blood    |    | Fee      |
+  | Group    |    +-----+----+
+  +----+-----+          |
+       |                |
+       +-------+--------+
+               |
+               v
+        +---------------+
+        | APPOINTMENT   |
+        +---------------+
+        | Appointment ID|
+        | Patient       |
+        | Doctor        |
+        | Date          |
+        | Time          |
+        | Status        |
+        +-------+-------+
+                |
+                v
+        +---------------+
+        | APPOINTMENT   |
+        |    HISTORY    |
+        +---------------+
+
+
+2. COLLECTION STRUCTURE
+-----------------------
+
+                    HOSPITAL
+                       |
+       +---------------+----------------+
+       |               |                |
+       v               v                v
+  ArrayList        ArrayList        ArrayList
+   Patients         Doctors        Departments
+       |               |
+       +-------+-------+
+               |
+               v
+          LinkedList
+         Appointments
+
+
+3. OOP STRUCTURE
+----------------
+
+                    Person
+                  <<abstract>>
+                       |
+             +---------+---------+
+             |                   |
+             v                   v
+         Patient              Doctor
+
+
+Person
+  |
+  +-- Encapsulation
+  |     +-- private data
+  |
+  +-- Abstraction
+  |     +-- abstract Person
+  |
+  +-- Inheritance
+  |     +-- Patient
+  |     +-- Doctor
+  |
+  +-- Polymorphism
+        +-- displayDetails()
+
+
+4. EXCEPTION STRUCTURE
+----------------------
+
+                 Exception
+                     |
+              +------+------+
+              |             |
+       Custom Exceptions   Runtime
+              |
+      +-------+---------------+
+      |       |               |
+      v       v               v
+ Patient   Doctor        Invalid Age
+ NotFound  NotFound       Exception
+ Exception Exception
+
+
+5. MAIN APPLICATION FLOW
+------------------------
+
+                 START
+                   |
+                   v
+          Display Main Menu
+                   |
+       +-----------+-----------+
+       |           |           |
+       v           v           v
+ Add Patient   Add Doctor   Add Department
+       |           |           |
+       +-----------+-----------+
+                   |
+                   v
+             Search / View
+                   |
+                   v
+          Book Appointment
+                   |
+                   v
+        Check Patient & Doctor
+                   |
+             +-----+-----+
+             |           |
+           Found       Not Found
+             |           |
+             v           v
+       Create App.    Exception
+             |
+             v
+        LinkedList
+             |
+             v
+     Cancel / View Appointment
+             |
+             v
+            EXIT
+
+
+6. MAIN CONCEPTS TO IMPLEMENT
+-----------------------------
+
+OOP
+ |
+ +-- Class & Object
+ +-- Encapsulation
+ +-- Inheritance
+ +-- Abstraction
+ +-- Polymorphism
+       |
+       v
+Collections
+ |
+ +-- ArrayList
+ |     +-- Patients
+ |     +-- Doctors
+ |     +-- Departments
+ |
+ +-- LinkedList
+       +-- Appointments
+       |
+       v
+Exception Handling
+ |
+ +-- try-catch
+ +-- throw
+ +-- throws
+ +-- Custom Exceptions
+
+
+7. SUGGESTED CLASS STRUCTURE
+----------------------------
+
+Person (Abstract)
+    |
+    +-- Patient
+    |
+    +-- Doctor
+
+Department
+
+Appointment
+    |
+    +-- connects Patient and Doctor
+
+Hospital
+    |
+    +-- ArrayList<Patient>
+    +-- ArrayList<Doctor>
+    +-- ArrayList<Department>
+    +-- LinkedList<Appointment>
+
+Custom Exceptions
+    |
+    +-- PatientNotFoundException
+    +-- DoctorNotFoundException
+    +-- InvalidAgeException
+
+
+8. FUNCTIONALITIES TO BUILD
+---------------------------
+
+1. Add Patient
+2. Add Doctor
+3. Add Department
+4. Search Patient
+5. Search Doctor
+6. Remove Patient
+7. Remove Doctor
+8. Display Patients
+9. Display Doctors
+10. Display Departments
+11. Book Appointment
+12. Cancel Appointment
+13. Display Appointments
+14. Search Doctor by Specialization
+15. Handle Invalid Input
+16. Handle Patient/Doctor Not Found

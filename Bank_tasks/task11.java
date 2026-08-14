@@ -1,6 +1,6 @@
-package day_5;
+package Bank_tasks;
 
-class customer_9{  
+class customer_7{
     static String bank_name = "MARIAMMAN BANK";
     int acc_no;
     String name;
@@ -8,7 +8,7 @@ class customer_9{
     String acc_type;
     float balance;
 
-    customer_9(int acc_no, String name, long mobile, String acc_type, float balance){
+    customer_7(int acc_no, String name, long mobile, String acc_type, float balance){
         this.acc_no = acc_no;
         this.name = name;
         this.mobile = mobile;
@@ -63,10 +63,10 @@ class customer_9{
         System.out.println("Bank Name: " + bank_name);
     }
 }
-public class task13 {
+public class task11 {
     public static void main(String[] args) {
-        customer_9 c1 = new customer_9(1001, "Arun", 9009990009L, "Savings", 25000);
-        customer_9 c2 = new customer_9(1002, "Kumar", 9890002673L, "Savings", 50000);
+        customer_7 c1 = new customer_7(1001, "Arun", 9009990009L, "Savings", 25000);
+        customer_7 c2 = new customer_7(1002, "Kumar", 9890002673L, "Savings", 50000);
         System.out.println("Customer Details:");
         System.out.println("Account Number: " + c1.getAcc_no());
         System.out.println("Name: " + c1.getName());

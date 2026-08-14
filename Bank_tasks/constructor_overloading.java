@@ -1,4 +1,4 @@
-package day_5;
+package Bank_tasks;
 class bikes{
     String bike;
     int cc;

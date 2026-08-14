@@ -1,13 +1,13 @@
-package day_5;
+package Bank_tasks;
 
-class customer_5{
+class customer_6{
     int acc_no;
     String name;
     long mobile;
     String acc_type;
     float balance;
 
-    customer_5(int acc_no, String name, long mobile, String acc_type, float balance){
+    customer_6(int acc_no, String name, long mobile, String acc_type, float balance){
         this.acc_no = acc_no;
         this.name = name;
         this.mobile = mobile;
@@ -50,21 +50,24 @@ class customer_5{
         }
         balance -= amount;
     }
-}
-public class task9 {
-    public static void main(String[] args) {
-        customer_5 c1 = new customer_5(1001, "Arun", 9009990009L, "Savings", 25000);
+    void displayDetails(){
         System.out.println("Customer Details:");
-        System.out.println("Account Number: " + c1.getAcc_no());
-        System.out.println("Name: " + c1.getName());
-        System.out.println("Mobile: " + c1.getMobile());
-        System.out.println("Account Type: " + c1.getAcc_type());
-        System.out.println("Balance: " + c1.getBalance());
+        System.out.println("Account Number: " + getAcc_no());
+        System.out.println("Name: " + getName());
+        System.out.println("Mobile: " + getMobile());
+        System.out.println("Account Type: " + getAcc_type());
+        System.out.println("Balance: " + getBalance());
+    }
+}
+public class task10 {
+    public static void main(String[] args) {
+        customer_6 c1 = new customer_6(1001, "Arun", 9009990009L, "Savings", 25000);
+        c1.displayDetails();
         c1.setMobile(9876543210L);
         System.out.println("Updated Mobile: " + c1.getMobile());
         c1.deposit(5000);
         System.out.println("Updated Balance after deposit: " + c1.getBalance());
-        c1.withdraw(10000);
+        c1.withdraw(3000);
         System.out.println("Updated Balance after withdrawal: " + c1.getBalance());
     }
 }

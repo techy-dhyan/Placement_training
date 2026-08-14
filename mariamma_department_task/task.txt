@@ -1,0 +1,87 @@
+SCENARIO:
+
+Mariamman Online Store sells different types of products:
+
+    1. Electronics
+    2. Clothing
+    3. Grocery
+
+Every product contains:
+
+    Product ID
+    Product Name
+    Price
+
+However, the discount calculation differs based on the product type.
+
+Discount rules:
+
+    Electronics → 10%
+    Clothing   → 20%
+    Grocery    → 5%
+
+The company wants the application to be designed using
+Object-Oriented Programming concepts.
+
+
+REQUIREMENTS:
+
+1. Create an abstract class named Product.
+
+2. Declare these variables as private:
+
+       productId
+       productName
+       price
+
+3. Create a constructor to initialize product details.
+
+4. Create getter methods to access the product information.
+
+5. Create an abstract method:
+
+       calculateDiscount()
+
+6. Create the following child classes:
+
+       Electronics
+       Clothing
+       Grocery
+
+7. All child classes must extend Product.
+
+8. Override calculateDiscount() in every child class.
+
+9. Calculate the discount based on the product type.
+
+10. Calculate the final price after applying the discount.
+
+11. Create a method to calculate the final price.
+
+12. Price should not be directly modified from main().
+
+13. If the product price is zero or negative, handle it as an
+    invalid value using exception handling.
+
+14. Create an appropriate exception handling mechanism for invalid
+    product prices.
+
+15. In main(), create at least one object of each product type.
+
+16. Use a Product reference to refer to the child objects.
+
+17. Demonstrate runtime polymorphism.
+
+18. Display:
+
+       Product ID
+       Product Name
+       Original Price
+       Discount Amount
+       Final Price
+
+19. Use try-catch to handle invalid product information.
+
+20. Use finally to display:
+
+       "Product processing completed."
