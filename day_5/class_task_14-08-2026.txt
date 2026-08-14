@@ -1,0 +1,446 @@
+============================================================
+1. BANK NAME
+============================================================
+
+The bank name is:
+
+Mariamman Indian Bank
+
+The bank name is common to all customers.
+
+For example:
+
+Account 1 → Mariamman Indian Bank
+Account 2 → Mariamman Indian Bank
+Account 3 → Mariamman Indian Bank
+
+Since the bank name is common for every account, create:
+
+    static String bankName = "Mariamman Indian Bank";
+
+Do NOT create a separate bankName for every object.
+
+
+============================================================
+2. CUSTOMER ACCOUNT INFORMATION
+============================================================
+
+Every customer has their own account information.
+
+The following details must be maintained:
+
+    accountNumber
+    accountHolderName
+    mobileNumber
+    accountType
+    balance
+
+These values are different for every customer.
+
+Therefore, these must be NON-STATIC instance variables.
+
+
+Example:
+
+Customer 1:
+    Account Number : 1001
+    Account Holder : Arun
+    Mobile Number  : 9876543210
+    Account Type   : Savings
+    Balance        : Rs.25000
+
+Customer 2:
+    Account Number : 1002
+    Account Holder : Kumar
+    Mobile Number  : 9876501234
+    Account Type   : Current
+    Balance        : Rs.50000
+
+
+============================================================
+3. DATA SECURITY – PRIVATE VARIABLES
+============================================================
+
+Since this is a banking application, customers should not be allowed
+to directly access or modify sensitive account information.
+
+Therefore, the following variables MUST be declared as private:
+
+    accountNumber
+    accountHolderName
+    mobileNumber
+    accountType
+    balance
+
+For example:
+
+    private int accountNumber;
+    private String accountHolderName;
+    private String mobileNumber;
+    private String accountType;
+    private double balance;
+
+
+The following type of direct access should NOT be possible:
+
+    account.balance = 500000;
+
+    account.accountNumber = 9999;
+
+The data should be accessed through appropriate methods.
+
+
+============================================================
+4. CONSTRUCTOR REQUIREMENT
+============================================================
+
+When a new bank account is created, the following information is
+mandatory:
+
+    accountNumber
+    accountHolderName
+    mobileNumber
+    accountType
+    balance
+
+Therefore, use a CONSTRUCTOR to initialize these values when the
+object is created.
+
+The constructor should receive:
+
+    accountNumber
+    accountHolderName
+    mobileNumber
+    accountType
+    balance
+
+
+Example object creation:
+
+    BankAccount account =
+        new BankAccount(
+            1001,
+            "Arun",
+            "9876543210",
+            "Savings",
+            25000
+        );
+
+
+Do NOT create the object first and then use setters for all these
+initial values.
+
+The constructor should initialize the required account information.
+
+
+============================================================
+5. GETTER REQUIREMENT
+============================================================
+
+The bank allows customers to VIEW their account information.
+
+Therefore, create getter methods for the required private variables.
+
+Create methods such as:
+
+    getAccountNumber()
+    getAccountHolderName()
+    getMobileNumber()
+    getAccountType()
+    getBalance()
+
+These methods should return the corresponding values.
+
+Example:
+
+    System.out.println(account.getBalance());
+
+
+The following should NOT be used:
+
+    account.balance
+
+
+because balance is private.
+
+
+============================================================
+6. SETTER REQUIREMENT
+============================================================
+
+The customer is allowed to update their MOBILE NUMBER.
+
+Therefore, create:
+
+    setMobileNumber(String mobileNumber)
+
+Example:
+
+    account.setMobileNumber("9999999999");
+
+
+After updating, the new mobile number should be displayed using:
+
+    getMobileNumber()
+
+
+============================================================
+7. IMPORTANT – DO NOT CREATE SETTERS FOR EVERYTHING
+============================================================
+
+Do NOT blindly create setters for every variable.
+
+The following variables should NOT have setters:
+
+    accountNumber
+    balance
+    accountType
+
+Reason:
+
+ACCOUNT NUMBER:
+The account number is assigned by the bank and should not be changed
+by the customer.
+
+BALANCE:
+The customer should not directly set the balance.
+
+For example, this should NOT be allowed:
+
+    account.setBalance(500000);
+
+The balance should change only through proper banking operations such
+as:
+
+    deposit()
+    withdraw()
+
+
+ACCOUNT TYPE:
+The account type is decided when the account is created and should
+not be directly changed by the customer.
+
+
+============================================================
+8. DEPOSIT OPERATION
+============================================================
+
+Create a method:
+
+    deposit(double amount)
+
+The customer can deposit money into the account.
+
+Rules:
+
+    If amount <= 0
+
+        Display:
+        "Invalid deposit amount."
+
+    Otherwise:
+
+        Add the amount to the existing balance.
+
+Example:
+
+Initial Balance = Rs.25000
+
+Deposit = Rs.5000
+
+New Balance = Rs.30000
+
+
+============================================================
+9. WITHDRAW OPERATION
+============================================================
+
+Create a method:
+
+    withdraw(double amount)
+
+Rules:
+
+    If amount <= 0
+
+        Display:
+        "Invalid withdrawal amount."
+
+    Else if amount > balance
+
+        Display:
+        "Insufficient balance."
+
+    Otherwise:
+
+        Deduct the amount from the balance.
+
+
+Example:
+
+Balance = Rs.30000
+
+Withdraw = Rs.8000
+
+New Balance = Rs.22000
+
+
+============================================================
+10. DISPLAY ACCOUNT DETAILS
+============================================================
+
+Create a method:
+
+    displayAccountDetails()
+
+This method should display:
+
+    Bank Name
+    Account Number
+    Account Holder Name
+    Mobile Number
+    Account Type
+    Balance
+
+
+Example:
+
+====================================
+       MARIAMMAN INDIAN BANK
+====================================
+
+Account Number : 1001
+Account Holder : Arun
+Mobile Number  : 9876543210
+Account Type   : Savings
+Balance        : Rs.25000
+
+
+============================================================
+11. MAIN METHOD REQUIREMENT
+============================================================
+
+Create at least TWO BankAccount objects.
+
+ACCOUNT 1:
+
+    Account Number : 1001
+    Account Holder : Arun
+    Mobile Number  : 9876543210
+    Account Type   : Savings
+    Initial Balance: Rs.25000
+
+
+ACCOUNT 2:
+
+    Account Number : 1002
+    Account Holder : Kumar
+    Mobile Number  : 9876501234
+    Account Type   : Current
+    Initial Balance: Rs.50000
+
+
+Demonstrate that both objects have the same:
+
+    Bank Name = Mariamman Indian Bank
+
+But each object has its own:
+
+    Account Number
+    Account Holder Name
+    Mobile Number
+    Account Type
+    Balance
+
+
+============================================================
+12. OPERATIONS TO PERFORM
+============================================================
+
+For Account 1:
+
+1. Display account details.
+
+2. Deposit Rs.5000.
+
+3. Display the updated balance.
+
+4. Withdraw Rs.3000.
+
+5. Display the updated balance.
+
+6. Change the mobile number from:
+
+       9876543210
+
+   to:
+
+       9999999999
+
+7. Display the updated mobile number.
+
+8. Try depositing a negative amount.
+
+9. Try withdrawing a negative amount.
+
+10. Try withdrawing an amount greater than the available balance.
+
+
+For Account 2:
+
+1. Display account details.
+
+2. Deposit Rs.10000.
+
+3. Withdraw Rs.5000.
+
+4. Display the final account details.
+
+
+============================================================
+13. IMPORTANT DESIGN REQUIREMENTS
+============================================================
+
+Students MUST follow the following design:
+
+    bankName
+        → static
+
+    accountNumber
+        → private, non-static
+
+    accountHolderName
+        → private, non-static
+
+    mobileNumber
+        → private, non-static
+
+    accountType
+        → private, non-static
+
+    balance
+        → private, non-static
+
+
+Constructor:
+    → Initialize account details when object is created.
+
+
+Getter:
+    → Use getter methods to READ private data.
+
+
+Setter:
+    → Use setter only for mobileNumber.
+
+
+deposit():
+    → Used to increase balance with validation.
+
+
+withdraw():
+    → Used to decrease balance with validation.
+
+
+displayAccountDetails():
+    → Used to display account information.
