@@ -1,0 +1,36 @@
+Problem: Hospital Emergency Room Triage System
+     You're building a patient queue management system for a hospital ER. Patients don't get treated in arrival order — they get treated based on **multiple priority factors**, and ties must be broken smartly.
+
+Requirements
+
+Each patient has:
+name (string)
+severity (int, 1–5, where **5 = most critical**)
+arrival_time (int, timestamp — lower = arrived earlier)
+age (int)
+
+Priority rules (in this exact order):
+1. **Higher severity** goes first.
+2. If severity is equal, the patient who has **waited longer** (earlier arrival_time) goes first.
+3. If both are equal, **children under 12 or adults over 65** get priority over others.
+4. If still tied, break by alphabetical order of name (just to make output deterministic).
+
+Tasks to implement
+
+1. `add_patient(name, severity, arrival_time, age)` — adds a patient to the queue.
+2. `treat_next()` — removes and returns the patient who should be treated next.
+3. `peek_next()` — returns (without removing) who's next.
+4. **Bonus (medium→hard bump):** support `update_severity(name, new_severity)` — a patient's condition can worsen while waiting, so their priority must be re-evaluated *while already in the queue*. This is the trickiest part — a plain heap doesn't support efficient priority updates, so you'll need to think about:
+   - Lazy deletion (push a new entry, mark old one invalid, skip invalid entries on pop), or
+   - Maintaining an index map from patient → heap position for direct updates.
+
+
+Example
+
+add_patient("AAAA", severity=3, arrival_time=10, age=8)
+add_patient("BBBB", severity=3, arrival_time=5, age=40)
+add_patient("CCCC", severity=5, arrival_time=20, age=30)
+
+treat_next() → CCCC   (severity 5 wins outright)
+treat_next() → BBBB  (same severity as Raju, but arrived earlier)
+treat_next() → AAAA

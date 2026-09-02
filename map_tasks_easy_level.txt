@@ -1,0 +1,139 @@
+1.Student Marks Management
+
+**Scenario:**
+Create a system for a college to store students and their marks.
+
+Use:
+
+Map<Integer, Integer> marks = new HashMap<>();
+
+
+Where:
+
+* **Key** → Student ID
+* **Value** → Marks
+
+Example:
+
+```text
+101 → 85
+102 → 72
+103 → 91
+104 → 68
+```
+
+**Requirements:**
+
+1. Add student marks.
+2. Search marks using Student ID.
+3. Update a student's marks.
+4. Find the student with the highest marks.
+5. Display students who scored more than 75.
+6. Calculate the average marks.
+7. Check whether a particular Student ID exists.
+
+**Map concepts:** `put()`, `get()`, `containsKey()`, `entrySet()`, updating values.
+
+---
+
+Shopping Cart Price Calculator
+
+**Scenario:**
+Create a simple shopping cart system.
+
+Use:
+
+Map<String, Double> cart = new HashMap<>();
+
+
+Where:
+
+* **Key** → Product name
+* **Value** → Product price
+
+Example:
+
+```text
+Laptop    → 55000
+Mouse     → 800
+Keyboard  → 1500
+Headphone → 2500
+```
+
+**Requirements:**
+
+1. Add products to the cart.
+2. Remove a product.
+3. Search for a product.
+4. Update a product's price.
+5. Display all products.
+6. Calculate the total cart value.
+7. Find the most expensive product.
+
+**Example output:**
+
+```text
+Shopping Cart
+-------------
+Laptop    ₹55000
+Mouse     ₹800
+Keyboard  ₹1500
+
+Total = ₹57300
+Most Expensive = Laptop
+```
+
+**Map concepts:** `put()`, `get()`, `remove()`, `containsKey()`, traversal, finding maximum.
+
+---
+
+3. Phone Contact Management
+
+**Scenario:**
+Create a basic contact management system.
+
+Use:
+
+
+Map<String, String> contacts = new HashMap<>();
+Where:
+
+* **Key** → Person's name
+* **Value** → Phone number
+
+Example:
+
+```text
+Arun     → 9876543210
+Kumar    → 9123456780
+Priya    → 9988776655
+Divya    → 9000011111
+```
+
+**Requirements:**
+
+1. Add a new contact.
+2. Search for a contact by name.
+3. Update a phone number.
+4. Delete a contact.
+5. Display all contacts.
+6. Check whether a name exists.
+7. Check whether a particular phone number exists.
+
+**Example:**
+
+```text
+Search: Kumar
+
+Output:
+Kumar → 9123456780
+```
+
+If the contact doesn't exist:
+
+```text
+Contact not found
+```
+
+**Map concepts:** `put()`, `get()`, `remove()`, `containsKey()`, `containsValue()`, `entrySet()`.
+

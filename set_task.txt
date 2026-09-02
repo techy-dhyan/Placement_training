@@ -1,0 +1,76 @@
+Duplicate Customer Detection
+Scenario
+
+You are developing a customer management system for a company.
+
+The company has two lists:
+
+registeredCustomers → Customer IDs registered in the system.
+todayPurchases → Customer IDs who made a purchase today.
+
+Some customers may appear multiple times in registeredCustomers because of duplicate records.
+
+Task
+
+Using Java Set collections, identify the unique customers who:
+
+Have duplicate records in the registration database.
+Made a purchase today.
+Print their Customer IDs without duplicates.
+Example
+Registered Customers:
+[C101, C102, C103, C101, C104, C105, C103, C106]
+
+Today's Purchases:
+[C101, C103, C107, C108]
+
+Output:
+[C101, C103]
+Expected Set Usage
+
+Try to solve it using:
+
+HashSet
+Set.add()
+Set.contains()
+Challenge 
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Fraudulent Transaction Detection
+Scenario
+
+You are building a bank fraud detection system.
+
+The bank receives transactions from multiple sources during the day:
+
+ATMTransactions → transactions made through ATMs
+OnlineTransactions → transactions made through Internet Banking
+BlockedAccounts → accounts already flagged by the bank
+SuspiciousAccounts → accounts reported by the fraud detection team
+
+Each transaction contains an Account ID.
+
+Task
+
+Using only Set collections, identify the accounts that satisfy all of these conditions:
+
+The account has made transactions through both ATM and Online Banking.
+The account appears more than once in the ATM transaction records.
+The account is not already blocked.
+The account is present in the SuspiciousAccounts list.
+The final result must contain unique Account IDs.
+Example
+ATM Transactions:
+[A101, A102, A103, A101, A104, A105, A103, A106]
+
+Online Transactions:
+[A101, A103, A105, A107, A108]
+
+Blocked Accounts:
+[A103, A108]
+
+Suspicious Accounts:
+[A101, A103, A105, A107]
+Expected Output
+[A101]
